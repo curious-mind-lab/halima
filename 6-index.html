@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مساحة حليمة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff6fa5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حليمة">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#ffe9f1;--card:#fff7fa;--ink:#4a1d33;--acc:#ff6fa5;--acc2:#ffb3d1;--soft:#ffd3e4;--mut:#9a5d78}
+[data-theme=dark]{--bg:#000;--card:#111;--ink:#f3f3f3;--acc:#ff6fa5;--acc2:#ffb3d1;--soft:#1f1f1f;--mut:#a8a8a8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;transition:background .3s,color .3s}
+body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+#lock{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:var(--bg);z-index:50}
+#lock .ic{font-size:64px}
+#lock input{font:inherit;font-size:22px;text-align:center;padding:12px 16px;width:min(260px,80vw);border-radius:16px;border:2px solid var(--acc);background:var(--card);color:var(--ink);direction:ltr}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:12px 22px;font-weight:700;font-size:16px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+#err{color:#c0392b;min-height:22px;font-size:14px}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#bday{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;overflow:auto}
+#bday .box{max-width:460px;background:var(--card);border-radius:26px;padding:28px 22px;box-shadow:0 10px 40px #0002;position:relative;z-index:2;animation:pop .7s}
+#bday h1{margin:0 0 12px;font-size:26px}#bday p{line-height:1.9;font-size:18px;margin:0 0 18px}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+header h2{margin:0;font-size:20px}
+.themes button{border:0;background:var(--soft);border-radius:50%;width:36px;height:36px;font-size:18px;margin-inline-start:6px}
+main{max-width:560px;margin:0 auto;padding:6px 14px 96px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #0001}
+.card h3{margin:0 0 10px;font-size:18px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--soft);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+nav button{flex:1;background:none;border:0;padding:6px 2px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
+nav button span{font-size:22px}nav button.on{color:var(--ink);background:var(--soft);font-weight:700}
+.timer{font-size:64px;font-weight:800;text-align:center;direction:ltr;letter-spacing:2px;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0}
+.seg button{background:var(--soft);border:0;border-radius:12px;padding:8px 14px}.seg button.on{background:var(--acc);color:#fff;font-weight:700}
+.num{width:64px;padding:8px;border-radius:10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);font:inherit;text-align:center}
+.msg{min-height:26px;text-align:center;font-size:16px;line-height:1.7;margin-top:8px}
+.todo{display:flex;gap:8px}.todo input[type=text],textarea{flex:1;font:inherit;padding:11px;border-radius:12px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li.t{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--soft)}
+li.t.done span{text-decoration:line-through;opacity:.5}
+li.t input{width:22px;height:22px;accent-color:var(--acc)}li.t span{flex:1}li.t button{background:none;border:0;font-size:18px;opacity:.6}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.moods button{background:var(--soft);border:2px solid transparent;border-radius:16px;padding:10px 2px;font-size:30px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.moods button small{font-size:12px}.moods button.on{border-color:var(--acc)}
+.ow{display:block;width:100%;text-align:start;background:var(--soft);border:0;border-radius:16px;padding:14px;margin:8px 0;font-size:16px}
+.sounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sounds button{background:var(--soft);border:2px solid transparent;border-radius:14px;padding:12px 4px;font-size:15px}.sounds button.on{border-color:var(--acc);font-weight:700}
+.jarbox{text-align:center;font-size:19px;line-height:1.9;min-height:90px;padding:14px;background:var(--soft);border-radius:18px;margin-bottom:12px}
+.modal{position:fixed;inset:0;background:#0007;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .box{background:var(--card);border-radius:22px;padding:22px;max-width:460px;width:100%;max-height:85vh;overflow:auto;line-height:1.9;font-size:17px}
+.modal h3{margin-top:0}
+.small{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div class="ic">🌸</div>
+  <h2 style="margin:0">مساحة حليمة</h2>
+  <div id="hint" class="small"></div>
+  <input id="pw" inputmode="numeric" autocomplete="off" placeholder="--/--">
+  <div id="err"></div>
+  <button class="btn" id="enter">افتحي</button>
+</div>
+
+<div id="bday" class="hidden">
+  <div class="box"><h1 id="bt"></h1><p id="bm"></p><button class="btn" id="bgo">ادخلي مساحتك 🌸</button></div>
+</div>
+<canvas id="fx"></canvas>
+
+<div id="app" class="hidden">
+<header><h2 id="hi"></h2><div class="themes"><button data-th="pink" aria-label="فاتح">🌸</button><button data-th="dark" aria-label="داكن">🌙</button></div></header>
+<main>
+<section id="s-study" class="on">
+  <div class="card"><h3>⏱️ مؤقت المذاكرة</h3>
+    <div class="row seg" id="modes"><button data-m="focus" class="on">مذاكرة</button><button data-m="break">راحة</button></div>
+    <div class="timer" id="tm">25:00</div>
+    <div class="row"><button class="btn" id="tgo">ابدأ</button><button class="btn ghost" id="trs">إعادة</button></div>
+    <div class="row small">مذاكرة <input class="num" id="fmin" type="number" min="1" max="120" value="25"> دقيقة · راحة <input class="num" id="bmin" type="number" min="1" max="60" value="5"> دقيقة</div>
+    <div class="msg" id="tmsg"></div>
+    <div class="small" style="text-align:center">جلسات خلصتيها النهارده: <b id="cnt">0</b></div>
+  </div>
+  <div class="card"><h3>✅ مهامي</h3>
+    <div class="todo"><input type="text" id="ti" placeholder="اكتبي محاضرة أو حاجة وراكي"><button class="btn" id="ta">أضيفي</button></div>
+    <ul id="tl"></ul><div class="msg" id="tdm"></div>
+  </div>
+  <div class="card"><h3>🎧 أصوات تركيز</h3>
+    <div class="sounds"><button data-s="rain">🌧️ مطر</button><button data-s="cafe">☕ كافيه</button><button data-s="brown">🌊 هدوء</button></div>
+    <div class="small" style="margin-top:8px;text-align:center">اضغطي تاني عشان توقفي الصوت</div>
+  </div>
+</section>
+
+<section id="s-mood">
+  <div class="card"><h3>إيه مودك النهارده؟</h3>
+    <div class="moods" id="mo"></div><div class="msg" id="mr"></div></div>
+  <div class="card"><h3>📖 يومياتي</h3>
+    <div class="small" style="margin-bottom:8px">اللي بتكتبيه هنا بيتحفظ على جهازك إنتي بس. محدش يقدر يشوفه.</div>
+    <textarea id="jt" placeholder="احكي يومك..."></textarea>
+    <div class="row"><button class="btn" id="js">احفظي</button><span id="jm" class="small"></span></div>
+    <ul id="jl"></ul></div>
+</section>
+
+<section id="s-love">
+  <div class="card"><h3>💌 افتحي لما...</h3><div id="ow"></div></div>
+  <div class="card"><h3>🫙 برطمان الرسايل</h3>
+    <div class="jarbox" id="jb">دوسي على الزرار وشوفي إيه اللي طلعلك</div>
+    <div class="row"><button class="btn" id="jg">اسحبي رسالة</button></div></div>
+</section>
+</main>
+<nav>
+  <button data-tab="study" class="on"><span>📚</span>المذاكرة</button>
+  <button data-tab="mood"><span>🌈</span>المزاج</button>
+  <button data-tab="love"><span>💌</span>ليكي</button>
+</nav>
+</div>
+<div id="modal" class="modal hidden"><div class="box"><h3 id="mt"></h3><p id="mb"></p><button class="btn" id="mc">تمام 🌸</button></div></div>
+
+<script src="content.js"></script>
+<script>
+let H;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={get(k,d){try{const v=localStorage.getItem('hh.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hh.'+k,JSON.stringify(v))}catch(e){}}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+// --- confetti
+const cv=$('#fx'),cx=cv.getContext('2d');let ps=[],raf=0;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',fit);fit();
+function burst(n=90,stars=false){const cols=['#f5a623','#ffd45e','#ff7aa2','#9b8cff','#6fd3a8'];
+ for(let i=0;i<n;i++)ps.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*12,vy:-Math.random()*12-2,g:.25,s:4+Math.random()*6,c:pick(cols),l:120+Math.random()*60,star:stars});
+ if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l-->0);
+ ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;cx.globalAlpha=Math.min(1,p.l/40);cx.fillStyle=p.c;
+  if(p.star){cx.font=p.s*3+'px serif';cx.fillText('✨',p.x,p.y)}else cx.fillRect(p.x,p.y,p.s,p.s*.6)});
+ raf=ps.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function modal(t,b){$('#mt').textContent=t;$('#mb').textContent=b;$('#modal').classList.remove('hidden')}
+$('#mc').onclick=()=>$('#modal').classList.add('hidden');
+// --- lock
+$('#hint').textContent='اكتبي يوم وشهر ميلادك 🎂';
+function canon(v){const s=v.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/\D+/g,' ').trim();
+ const digits=s.replace(/ /g,'');let d,m;const parts=s.split(' ');
+ if(parts.length>=2){d=+parts[0];m=+parts[1]}
+ else if(digits.length===4){d=+digits.slice(0,2);m=+digits.slice(2)}
+ else if(digits.length===3){d=+digits.slice(0,1);m=+digits.slice(1)}
+ return d>0&&m>0?d+'-'+m:null}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(k){const E=window.HUBENC,e=new TextEncoder();
+ const km=await crypto.subtle.importKey('raw',e.encode('halima:'+k),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.s),iterations:E.i,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.v)},key,b64(E.c));
+ return JSON.parse(new TextDecoder().decode(pt))}
+function unlock(){$('#lock').classList.add('hidden');
+ if(LS.get('seenBday')!==today()&&(new Date().getMonth()+1===H.birthMonth&&Math.abs(new Date().getDate()-H.birthDay)<=7)||!LS.get('seenFirst')){
+  LS.set('seenFirst',1);LS.set('seenBday',today());$('#bt').textContent=H.birthdayTitle;$('#bm').textContent=H.birthdayMsg;$('#bday').classList.remove('hidden');burst(140,false);setTimeout(()=>burst(40,true),600)}
+ else $('#app').classList.remove('hidden')}
+async function open_(k,silent){try{H=await dec(k)}catch(e){return false}LS.set('k',k);LS.set('in',1);boot();unlock();return true}
+async function tryPw(){const k=canon($('#pw').value);$('#enter').disabled=true;$('#err').textContent='';
+ const good=k&&await open_(k);$('#enter').disabled=false;
+ if(!good){$('#err').textContent='مش ده 🙈 جربي تاني';$('#pw').classList.remove('shake');void $('#pw').offsetWidth;$('#pw').classList.add('shake')}}
+$('#enter').onclick=tryPw;$('#pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+$('#bgo').onclick=()=>{$('#bday').classList.add('hidden');$('#app').classList.remove('hidden')};
+if(LS.get('k'))open_(LS.get('k'));
+function boot(){
+// --- theme/nav
+function theme(t){document.documentElement.dataset.theme=t==='dark'?'dark':'';LS.set('theme',t);document.querySelector('meta[name=theme-color]').content=t==='dark'?'#000000':'#ff6fa5'}
+theme(LS.get('theme','pink'));$$('[data-th]').forEach(b=>b.onclick=()=>theme(b.dataset.th));
+$('#hi').textContent='أهلاً يا '+H.name+' 🌸';
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.tab));scrollTo(0,0)});
+// --- audio
+let AC,master,cur=null,curNodes=[];
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function noiseBuf(type){const a=ac(),len=a.sampleRate*3,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);let l=0;
+ for(let i=0;i<len;i++){const w=Math.random()*2-1;if(type==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}return b}
+function src(type){const a=ac(),s=a.createBufferSource();s.buffer=noiseBuf(type);s.loop=true;return s}
+function stopSound(){curNodes.forEach(n=>{try{n.stop&&n.stop();n.disconnect()}catch(e){}});curNodes=[];clearInterval(window._cafe);cur=null;$$('[data-s]').forEach(b=>b.classList.remove('on'))}
+function startSound(k){const a=ac();stopSound();cur=k;let s=src(k==='brown'?'brown':'white'),f=a.createBiquadFilter(),g=a.createGain();
+ if(k==='rain'){f.type='highpass';f.frequency.value=1200;g.gain.value=.35}
+ else if(k==='brown'){f.type='lowpass';f.frequency.value=600;g.gain.value=.9}
+ else{f.type='bandpass';f.frequency.value=700;f.Q.value=.6;g.gain.value=.25;
+  window._cafe=setInterval(()=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=300+Math.random()*500;o.type='sine';og.gain.value=0;og.gain.linearRampToValueAtTime(.015,a.currentTime+.05);og.gain.linearRampToValueAtTime(0,a.currentTime+.4);o.connect(og);og.connect(master);o.start();o.stop(a.currentTime+.5)},900)}
+ s.connect(f);f.connect(g);g.connect(master);s.start();curNodes=[s,f,g];$$('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k))}
+$$('[data-s]').forEach(b=>b.onclick=()=>cur===b.dataset.s?stopSound():startSound(b.dataset.s));
+function chime(){try{const a=ac();[660,880,1100].forEach((fq,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=fq;g.gain.value=0;const t=a.currentTime+i*.18;g.gain.linearRampToValueAtTime(.2,t+.03);g.gain.linearRampToValueAtTime(0,t+.5);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.6)})}catch(e){}}
+// --- pomodoro (end-time based so it stays accurate in background)
+let mode='focus',run=false,endAt=0,left=0,tick=0;
+const dur=m=>Math.max(1,+(m==='focus'?$('#fmin').value:$('#bmin').value)||1)*60;
+$('#fmin').value=LS.get('fmin',25);$('#bmin').value=LS.get('bmin',5);
+function show(){const s=Math.max(0,Math.ceil(left));$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');document.title=run?$('#tm').textContent+' · حليمة':'مساحة حليمة'}
+function setMode(m){mode=m;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));run=false;clearInterval(tick);left=dur(m);$('#tgo').textContent='ابدأ';show()}
+$$('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+['fmin','bmin'].forEach(i=>$('#'+i).onchange=()=>{LS.set(i,+$('#'+i).value);if(!run)setMode(mode)});
+function finish(){clearInterval(tick);run=false;chime();navigator.vibrate&&navigator.vibrate([200,100,200]);
+ if(mode==='focus'){const c=LS.get('cnt:'+today(),0)+1;LS.set('cnt:'+today(),c);$('#cnt').textContent=c;$('#tmsg').textContent=pick(H.pomodoroDone);burst(60);setMode('break')}
+ else{$('#tmsg').textContent=pick(H.breakDone);setMode('focus')}
+ if('Notification'in window&&Notification.permission==='granted'&&document.hidden)new Notification('مساحة حليمة',{body:$('#tmsg').textContent})}
+$('#tgo').onclick=()=>{ac();if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
+ if(run){run=false;clearInterval(tick);left=(endAt-Date.now())/1000;$('#tgo').textContent='كمّلي';show();return}
+ run=true;endAt=Date.now()+left*1000;$('#tgo').textContent='إيقاف مؤقت';$('#tmsg').textContent='';
+ tick=setInterval(()=>{left=(endAt-Date.now())/1000;show();if(left<=0)finish()},250)};
+$('#trs').onclick=()=>{setMode(mode);$('#tmsg').textContent=''};
+$('#cnt').textContent=LS.get('cnt:'+today(),0);setMode('focus');
+// --- todos
+let todos=LS.get('todos',[]);
+function drawT(){const ul=$('#tl');ul.innerHTML='';todos.forEach((t,i)=>{const li=document.createElement('li');li.className='t'+(t.d?' done':'');
+ const c=document.createElement('input');c.type='checkbox';c.checked=t.d;c.onchange=()=>{t.d=c.checked;LS.set('todos',todos);if(t.d){$('#tdm').textContent=pick(H.taskDone);burst(40)}drawT()};
+ const s=document.createElement('span');s.textContent=t.x;const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','حذف');x.onclick=()=>{todos.splice(i,1);LS.set('todos',todos);drawT()};
+ li.append(c,s,x);ul.append(li)})}
+function addT(){const v=$('#ti').value.trim();if(!v)return;todos.unshift({x:v,d:false});$('#ti').value='';LS.set('todos',todos);drawT()}
+$('#ta').onclick=addT;$('#ti').onkeydown=e=>{if(e.key==='Enter')addT()};drawT();
+// --- mood
+const mo=$('#mo');let mood=LS.get('mood:'+today(),null);
+H.moods.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=m.e+'<small>'+m.n+'</small>';b.onclick=()=>{mood=i;LS.set('mood:'+today(),i);$$('#mo button').forEach((x,j)=>x.classList.toggle('on',j===i));$('#mr').textContent=pick(m.r)};mo.append(b)});
+if(mood!==null)mo.children[mood].classList.add('on');
+// --- journal (local only)
+let jr=LS.get('journal',[]);
+function drawJ(){const ul=$('#jl');ul.innerHTML='';jr.forEach((e,i)=>{const li=document.createElement('li');li.className='t';const s=document.createElement('span');s.style.whiteSpace='pre-wrap';s.textContent=e.d+'\n'+e.x;const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{if(x.dataset.c){jr.splice(i,1);LS.set('journal',jr);drawJ()}else{x.dataset.c=1;x.textContent='متأكدة؟'}};li.append(s,x);ul.append(li)})}
+$('#js').onclick=()=>{const v=$('#jt').value.trim();if(!v)return;jr.unshift({d:new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}),x:v});LS.set('journal',jr);$('#jt').value='';$('#jm').textContent='اتحفظت على جهازك 🌸';drawJ()};
+drawJ();
+// --- open when + jar
+H.openWhen.forEach(o=>{const b=document.createElement('button');b.className='ow';b.textContent='💌 '+o.t;let lw=-1;b.onclick=()=>{const p=Array.isArray(o.m)?o.m:[o.m];let k;do{k=Math.floor(Math.random()*p.length)}while(k===lw&&p.length>1);lw=k;modal(o.t,p[k]);burst(30,true)};$('#ow').append(b)});
+let bag=[],last=-1;$('#jg').onclick=()=>{if(!bag.length){bag=H.jar.map((_,i)=>i).sort(()=>Math.random()-.5);if(bag[bag.length-1]===last&&bag.length>1)bag.unshift(bag.pop())}last=bag.pop();$('#jb').textContent=H.jar[last];burst(25,true)};
+}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
